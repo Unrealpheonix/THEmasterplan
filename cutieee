@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Something For You ♡</title>
+
+<style>
+
+/* GENERAL DESIGN */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #63394d;
+
+    background: linear-gradient(
+        135deg,
+        #ffe0ed,
+        #ffc3dc,
+        #ffeaf2
+    );
+
+    overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    color: #ff72a7;
+    opacity: 0.4;
+    font-size: 25px;
+    animation: float 8s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+
+    from {
+        transform: translateY(110vh) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-15vh) rotate(360deg);
+    }
+
+}
+
+/* MAIN CARD */
+
+.card {
+    width: 100%;
+    max-width: 560px;
+
+    background: #fffafd;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    box-shadow: 0 20px 60px #b94f7b30;
+
+    position: relative;
+    z-index: 2;
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+}
+
+.tag {
+    color: #d94d86;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+h1 {
+    color: #d94d86;
+    font-family: Georgia, serif;
+    font-size: 38px;
+}
+
+header p {
+    color: #a66b83;
+    line-height: 1.5;
+}
+
+/* PROGRESS BAR */
+
+.progress {
+    height: 7px;
+    background: #f9dce8;
+    border-radius: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+#bar {
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(90deg, #ff9cbd, #e85c94);
+    transition: 0.3s;
+}
+
+/* FORM PAGES */
+
+.step {
+    display: none;
+}
+
+.step.active {
+    display: block;
+    animation: appear 0.4s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* INPUTS */
+
+h2 {
+    color: #87445f;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin: 15px 0 8px;
+}
+
+input:not([type="radio"]), textarea {
+    width: 100%;
+    padding: 13px;
+
+    border: 1.5px solid #f2c5d7;
+    border-radius: 12px;
+
+    font-size: 14px;
+    outline: none;
+
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: #e86b9c;
+    box-shadow: 0 0 0 3px #ffb8d133;
+}
+
+/* RADIO OPTIONS */
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    background: white;
+    padding: 12px;
+
+    border: 1px solid #f3c9d9;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.options label:hover {
+    background: #fff0f6;
+    border-color: #e879a4;
+}
+
+input[type="radio"] {
+    accent-color: #e45b93;
+}
+
+/* FLIRTING MESSAGES */
+
+.flirt {
+    background: #fff0f6;
+
+    padding: 13px;
+
+    border-left: 4px solid #f18ab2;
+    border-radius: 8px;
+
+    color: #b34e79;
+
+    font-family: Georgia, serif;
+    line-height: 1.5;
+
+    margin: 20px 0;
+}
+
+/* NAVIGATION */
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+
+    padding: 13px 22px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.04);
+}
+
+#nextBtn, #yesBtn {
+    background: linear-gradient(100deg, #f58bb2, #df568e);
+    color: white;
+    box-shadow: 0 6px 14px #e96e9d40;
+}
+
+#backBtn {
+    background: #fbe5ee;
+    color: #a65d7b;
+}
+
+/* FINAL PAGE */
+
+.final {
+    text-align: center;
+}
+
+.flower {
+    font-size: 45px;
+    margin: 15px;
+}
+
+.final h2 {
+    color: #d94d86;
+    font-family: Georgia, serif;
+}
+
+.final p {
+    line-height: 1.6;
+    color: #a66b83;
+}
+
+/* YES AND NO BUTTONS */
+
+.date-area {
+    position: relative;
+
+    min-height: 130px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 15px;
+
+    overflow: hidden;
+    padding: 10px;
+}
+
+#yesBtn {
+    padding: 15px 27px;
+}
+
+#noBtn {
+    background: #f9e2ec;
+    color: #a45c79;
+
+    border: 1px solid #efc1d4;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    font-size: 11px;
+    color: #bd8da1;
+    margin-top: 25px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 480px) {
+
+    .card {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="heart" style="left:8%; animation-delay:-2s">♡</div>
+<div class="heart" style="left:87%; animation-delay:-5s">♥</div>
+<div class="heart" style="left:72%; animation-delay:-1s">♡</div>
+<div class="heart" style="left:25%; animation-delay:-4s">💗</div>
+<div class="heart" style="left:55%; animation-delay:-6s">♡</div>
+
+
+<!-- MAIN WEBSITE -->
+
+<div class="card">
+
+<header>
+
+<p class="tag">
+A VERY IMPORTANT QUESTIONNAIRE ✧
+</p>
+
+<h1>Hey, pretty girl ♡</h1>
+
+<p>
+I have a few very serious questions.
+<br>
+Okay, maybe not that serious. 💗
+</p>
+
+</header>
+
+
+<div class="progress">
+    <div id="bar"></div>
+</div>
+
+
+<form id="quiz">
+
+
+<!-- PAGE 1 -->
+
+<section class="step active">
+
+<h2>First things first...</h2>
+
+<p>Let's collect some highly classified information.</p>
+
+
+<label>1. Your name</label>
+
+<input
+id="name"
+name="name"
+placeholder="Your beautiful name..."
+required
+>
+
+
+<label>2. Your age</label>
+
+<input
+type="number"
+name="age"
+min="1"
+max="120"
+placeholder="Your age..."
+required
+>
+
+
+<label>3. Class</label>
+
+<input
+name="class"
+placeholder="Which class are you in?"
+required
+>
+
+
+<label>4. Gender</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="gender" value="Male" required>
+Male
+</label>
+
+<label>
+<input type="radio" name="gender" value="Female">
+Female
+</label>
+
+<label>
+<input type="radio" name="gender" value="Angel">
+Angel 👼
+</label>
+
+</div>
+
+
+<p class="flirt">
+Not gonna lie, this form got a lot prettier all of a sudden. ♡
+</p>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="step">
+
+<h2>Now, the important stuff 💌</h2>
+
+<p>Please answer honestly. My research depends on it.</p>
+
+
+<label>5. What's your relationship status?</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="status" value="Single" required>
+Single
+</label>
+
+<label>
+<input type="radio" name="status" value="Complicated">
+It's complicated
+</label>
+
+<label>
+<input type="radio" name="status" value="Taken">
+Taken
+</label>
+
+<label>
+<input type="radio" name="status" value="Secret">
+Classified information 🤫
+</label>
+
+</div>
+
+
+<p class="flirt">
+If being pretty was a subject, you'd definitely be the class topper.
+</p>
+
+
+<label>6. What's your ideal kind of day?</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="day" value="Movie" required>
+A cozy movie day 🍿
+</label>
+
+<label>
+<input type="radio" name="day" value="Adventure">
+A spontaneous adventure 🌷
+</label>
+
+<label>
+<input type="radio" name="day" value="Food">
+Good food and long talks 🍓
+</label>
+
+<label>
+<input type="radio" name="day" value="Everything">
+A little bit of everything ✨
+</label>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="step">
+
+<h2>Just curious... 👀</h2>
+
+<p>These questions are absolutely not suspicious.</p>
+
+
+<label>7. What makes someone attractive?</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="attractive" value="Smile" required>
+Their smile 😊
+</label>
+
+<label>
+<input type="radio" name="attractive" value="Personality">
+Their personality 💗
+</label>
+
+<label>
+<input type="radio" name="attractive" value="Humour">
+Their sense of humour 😂
+</label>
+
+<label>
+<input type="radio" name="attractive" value="Little things">
+The little things 🌸
+</label>
+
+</div>
+
+
+<p class="flirt">
+Personally, I think your smile is doing a pretty convincing job already.
+</p>
+
+
+<label>8. What's your first impression of me?</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="impression" value="Cool" required>
+Pretty cool 😎
+</label>
+
+<label>
+<input type="radio" name="impression" value="Funny">
+Funny (sometimes) 😭
+</label>
+
+<label>
+<input type="radio" name="impression" value="Mysterious">
+A little mysterious 👀
+</label>
+
+<label>
+<input type="radio" name="impression" value="Improve">
+Needs improvement 💀
+</label>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="step">
+
+<h2>Okay, one more thing... 💞</h2>
+
+<p>We're getting to the part I've been looking forward to.</p>
+
+
+<label>
+9. Do you believe two people can unexpectedly fall for each other?
+</label>
+
+<div class="options">
+
+<label>
+<input type="radio" name="belief" value="Yes" required>
+Absolutely 💕
+</label>
+
+<label>
+<input type="radio" name="belief" value="Maybe">
+Maybe...
+</label>
+
+<label>
+<input type="radio" name="belief" value="Convince me">
+I need convincing 😌
+</label>
+
+</div>
+
+
+<p class="flirt">
+Because someone might be developing a tiny little crush on you. Just saying.
+</p>
+
+
+<label>10. Anything you'd like to tell me?</label>
+
+<textarea
+name="message"
+rows="3"
+placeholder="Be honest... I promise I won't blush."
+></textarea>
+
+</section>
+
+
+<!-- FINAL PAGE -->
+
+<section class="step final">
+
+<div class="flower">
+🌷💗🌷
+</div>
+
+<h2 id="personalName">
+So, pretty girl...
+</h2>
+
+<p>
+I've enjoyed asking you all these questions,
+but there's one question I actually want to ask.
+</p>
+
+<h2>
+Would you like to go on a date with me? ♡
+</h2>
+
+<p>
+Just you and me. Good food, lots of laughs,
+and hopefully a really lovely time.
+</p>
+
+
+<div class="date-area" id="dateArea">
+
+<button type="button" id="yesBtn">
+YES! 💗
+</button>
+
+<button type="button" id="noBtn">
+No 🙈
+</button>
+
+</div>
+
+
+<p id="finalHint">
+Choose whichever answer feels right.
+No pressure, promise. ♡
+</p>
+
+</section>
+
+
+<!-- NEXT AND BACK -->
+
+<div class="buttons" id="navigation">
+
+<button type="button" id="backBtn">
+← Back
+</button>
+
+<button type="button" id="nextBtn">
+Next question →
+</button>
+
+</div>
+
+</form>
+
+
+<footer>
+Made with an unreasonable amount of courage and a little HTML magic ♡
+</footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const steps = document.querySelectorAll(".step");
+
+const nextBtn = document.getElementById("nextBtn");
+
+const backBtn = document.getElementById("backBtn");
+
+const bar = document.getElementById("bar");
+
+let current = 0;
+
+
+// SHOW DIFFERENT PAGES
+
+function showStep(index) {
+
+    steps.forEach((step, i) => {
+
+        step.classList.toggle("active", i === index);
+
+    });
+
+    current = index;
+
+    bar.style.width =
+        ((index + 1) / steps.length) * 100 + "%";
+
+    backBtn.style.visibility =
+        index === 0 ? "hidden" : "visible";
+
+    document.getElementById("navigation").style.display =
+        index === steps.length - 1 ? "none" : "flex";
+
+}
+
+
+// VALIDATE QUESTIONS
+
+function validateStep() {
+
+    const fields =
+        steps[current].querySelectorAll("[required]");
+
+    for (const field of fields) {
+
+        if (field.type === "radio") {
+
+            const group =
+                steps[current].querySelectorAll(
+                    `[name="${field.name}"]`
+                );
+
+            if (![...group].some(item => item.checked)) {
+
+                alert("Choose an option first, pretty please! 💗");
+
+                return false;
+
+            }
+
+        } else if (!field.value.trim()) {
+
+            field.reportValidity();
+
+            return false;
+
+        }
+
+    }
+
+    return true;
+
+}
+
+
+// NEXT BUTTON
+
+nextBtn.addEventListener("click", () => {
+
+    if (!validateStep()) return;
+
+    if (current === 0) {
+
+        const name =
+            document.getElementById("name").value.trim();
+
+        document.getElementById("personalName").textContent =
+            `So, ${name}...`;
+
+    }
+
+    if (current < steps.length - 1) {
+
+        showStep(current + 1);
+
+    }
+
+});
+
+
+// BACK BUTTON
+
+backBtn.addEventListener("click", () => {
+
+    showStep(Math.max(0, current - 1));
+
+});
+
+
+// THE RUNAWAY NO BUTTON 😭
+
+const noBtn = document.getElementById("noBtn");
+
+const dateArea = document.getElementById("dateArea");
+
+let dodges = 0;
+
+function dodgeNo() {
+
+    if (dodges >= 3) return;
+
+    dodges++;
+
+    const area = dateArea.getBoundingClientRect();
+
+    const btn = noBtn.getBoundingClientRect();
+
+    const maxX = Math.max(0, area.width - btn.width - 12);
+
+    const maxY = Math.max(0, area.height - btn.height - 12);
+
+    noBtn.style.position = "absolute";
+
+    noBtn.style.left =
+        (6 + Math.random() * maxX) + "px";
+
+    noBtn.style.top =
+        (6 + Math.random() * maxY) + "px";
+
+
+    if (dodges === 3) {
+
+        noBtn.textContent = "Okay, you can say no 💗";
+
+        document.getElementById("finalHint").textContent =
+            "Hehe, just three silly dodges. Your answer is always yours. ♡";
+
+    }
+
+}
+
+
+// DESKTOP HOVER
+
+noBtn.addEventListener("mouseenter", dodgeNo);
+
+
+// MOBILE TOUCH
+
+noBtn.addEventListener("touchstart", (event) => {
+
+    if (dodges < 3) {
+
+        event.preventDefault();
+
+        dodgeNo();
+
+    }
+
+}, { passive: false });
+
+
+// YES RESPONSE ❤️
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+
+    document.querySelector(".final").innerHTML = `
+
+        <div class="flower">🥹💗🎉</div>
+
+        <h2>WAIT... REALLY?!</h2>
+
+        <p>
+            You just made someone ridiculously happy.
+            <br><br>
+            I'll be in touch to plan our date. ♡
+        </p>
+
+        <p>
+            P.S. This is the part where I try to act cool and fail.
+        </p>
+
+    `;
+
+});
+
+
+// NO RESPONSE 🌷
+
+noBtn.addEventListener("click", () => {
+
+    document.querySelector(".final").innerHTML = `
+
+        <div class="flower">🌷</div>
+
+        <h2>Thank you for being honest.</h2>
+
+        <p>
+            No worries at all.
+            I still hope this little website made you smile.
+            You deserve a lovely day. ♡
+        </p>
+
+    `;
+
+});
+
+
+// START WEBSITE
+
+showStep(0);
+
+</script>
+
+</body>
+</html>
